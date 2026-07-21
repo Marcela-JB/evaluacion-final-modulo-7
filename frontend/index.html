@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administración de países</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Administración de países</h1>
+    <p>Evaluación final Módulo 7 — Node.js, PostgreSQL, pg y pg-cursor</p>
+  </header>
+
+  <main>
+    <section class="panel listado">
+      <div class="encabezado">
+        <div>
+          <h2>Lista de países</h2>
+          <p>Consulta paginada mediante cursor.</p>
+        </div>
+
+        <div class="control-limite">
+          <label for="limite">Registros por página</label>
+          <select id="limite">
+            <option value="5">5</option>
+            <option value="10">10</option>
+            <option value="20">20</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th>País</th>
+              <th>Continente</th>
+              <th>Población</th>
+              <th>PIB 2019</th>
+              <th>PIB 2020</th>
+            </tr>
+          </thead>
+          <tbody id="tablaPaises">
+            <tr>
+              <td colspan="5">Presiona “Obtener países”.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="paginacion">
+        <button id="btnAnterior" type="button" disabled>Anterior</button>
+        <span id="estadoPagina">Página 1</span>
+        <button id="btnSiguiente" type="button" disabled>Siguiente</button>
+      </div>
+
+      <button id="btnListar" type="button">Obtener países</button>
+
+      <div id="mensajeListado" class="mensaje neutro">
+        Aquí aparecerá el resultado de la consulta.
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Agregar país</h2>
+
+      <form id="formAgregar">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" name="nombre" type="text" required>
+
+        <label for="continente">Continente</label>
+        <input id="continente" name="continente" type="text" required>
+
+        <label for="poblacion">Población</label>
+        <input id="poblacion" name="poblacion" type="number" min="0" required>
+
+        <label for="pib2019">PIB 2019</label>
+        <input id="pib2019" name="pib_2019" type="number" min="0" required>
+
+        <label for="pib2020">PIB 2020</label>
+        <input id="pib2020" name="pib_2020" type="number" min="0" required>
+
+        <button type="submit">Agregar país</button>
+      </form>
+
+      <div id="mensajeAgregar" class="mensaje neutro">
+        La operación utiliza una transacción.
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Eliminar país</h2>
+
+      <form id="formEliminar">
+        <label for="nombreEliminar">Nombre del país</label>
+        <input
+          id="nombreEliminar"
+          name="nombre"
+          type="text"
+          placeholder="Ejemplo: Chile"
+          required
+        >
+
+        <button type="submit" class="danger">Eliminar país</button>
+      </form>
+
+      <div id="mensajeEliminar" class="mensaje neutro">
+        La eliminación utiliza COMMIT o ROLLBACK.
+      </div>
+    </section>
+
+    <section class="panel json-panel">
+      <h2>Última respuesta JSON</h2>
+      <pre id="respuestaJson">Esperando una operación...</pre>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

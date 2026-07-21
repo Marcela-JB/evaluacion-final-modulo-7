@@ -1,0 +1,188 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #eef3f7;
+  color: #1f2937;
+}
+
+header {
+  background: #1b527c;
+  color: white;
+  text-align: center;
+  padding: 28px 16px;
+}
+
+header h1 {
+  margin: 0 0 8px;
+}
+
+header p {
+  margin: 0;
+}
+
+main {
+  width: min(1180px, 94%);
+  margin: 28px auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.panel {
+  background: white;
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.09);
+}
+
+.listado,
+.json-panel {
+  grid-column: 1 / -1;
+}
+
+h2 {
+  color: #1b527c;
+  margin-top: 0;
+}
+
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.control-limite {
+  min-width: 160px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+label {
+  font-weight: 700;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #b7c3ce;
+  border-radius: 7px;
+  font-size: 15px;
+  background: white;
+}
+
+button {
+  border: none;
+  border-radius: 7px;
+  background: #1b527c;
+  color: white;
+  padding: 11px 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+button.danger {
+  background: #b42318;
+}
+
+.tabla-contenedor {
+  margin: 18px 0;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border: 1px solid #d1d5db;
+  padding: 11px;
+  text-align: left;
+}
+
+th {
+  background: #1b527c;
+  color: white;
+}
+
+tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+.paginacion {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.mensaje {
+  margin-top: 15px;
+  padding: 13px;
+  border-radius: 7px;
+  white-space: pre-wrap;
+  line-height: 1.45;
+}
+
+.mensaje.neutro {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.mensaje.exito {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.mensaje.error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+pre {
+  margin: 0;
+  background: #111827;
+  color: #e5e7eb;
+  padding: 16px;
+  border-radius: 8px;
+  min-height: 140px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+@media (max-width: 800px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+
+  .listado,
+  .json-panel {
+    grid-column: auto;
+  }
+
+  .encabezado {
+    flex-direction: column;
+  }
+}
