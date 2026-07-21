@@ -33,7 +33,7 @@ Aplicación full stack para administrar información de países, su población y
 
 Reemplazar esta línea después de crear el repositorio:
 
-**https://github.com/Marcela-JB/evaluacion-final-modulo-7**
+https://github.com/Marcela-JB/evaluacion-final-modulo-7
 
 ## Estructura
 
