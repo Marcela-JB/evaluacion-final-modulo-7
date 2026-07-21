@@ -1,7 +1,0 @@
-Pantallazos sugeridos:
-
-01_listado_5_registros.png
-02_pagina_siguiente.png
-03_agregar_pais.png
-04_eliminar_pais.png
-05_error_rollback.png
